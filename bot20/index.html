@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20GB Python Bot Hosting — NOBITA</title>
+<meta name="description" content="NOBITA 20GB bot hosting: upload Python bot code, install packages, run it 24/7 with live logs. 200MB free on signup, 20GB storage pack available.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#05070f;--card:rgba(14,19,40,.72);--border:rgba(120,130,190,.18);
+    --text:#eef1ff;--muted:#8b94bd;--grad:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;
+    background-image:radial-gradient(900px 500px at 50% -10%,rgba(99,102,241,.22),transparent 60%);min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.4px}
+  .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--grad);font-size:17px;color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.45)}
+  .gradient{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:16px}
+  .nav-links a{font-size:13.5px;color:#c6cbe8;font-weight:500}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:11px;font-weight:700;font-size:13.5px;border:1px solid transparent;cursor:pointer;transition:.18s}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(99,102,241,.4)}
+  .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--border);color:#d7dcf5}
+  .btn-sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+  .hero{text-align:center;padding:64px 0 10px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:11.5px;font-weight:800;letter-spacing:.6px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.1);color:#fcd34d;margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-1.4px;font-weight:900}
+  .hero p{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:15px}
+  .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:42px 0 0}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 12px;text-align:center}
+  .stat b{display:block;font-size:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+  .highlight{margin:34px auto 0;max-width:760px;background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(99,102,241,.12));border:1px solid rgba(251,191,36,.35);border-radius:18px;padding:22px;text-align:center}
+  .highlight .tag{font-size:12px;font-weight:900;color:#fcd34d;letter-spacing:.7px}
+  .highlight .price{font-size:30px;font-weight:900;color:#fcd34d;margin:4px 0 2px}
+  .highlight .sub{font-size:12.5px;color:var(--muted)}
+  .highlight .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  section.block{margin-top:56px}
+  .sec-head{text-align:center;margin-bottom:24px}
+  .sec-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.7px}
+  .sec-head p{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .ico{font-size:24px;margin-bottom:10px}
+  .card h3{font-size:15.5px;margin-bottom:6px}
+  .card p{font-size:12.5px;color:var(--muted)}
+  .code{background:#04060d;border:1px solid var(--border);border-radius:14px;padding:16px;overflow:auto}
+  .code pre{color:#a6f3a6;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.75;white-space:pre}
+  .code.blue pre{color:#9fd3ff}
+  .code .label{font-size:11px;color:var(--muted);margin-bottom:8px}
+  details{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;font-size:14px}
+  details p{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .cta{margin:60px 0 40px;text-align:center;background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(236,72,153,.12));border:1px solid rgba(99,102,241,.35);border-radius:20px;padding:38px 20px}
+  .cta p{color:var(--muted);font-size:13.5px;margin:8px 0 18px}
+  footer{padding:26px 0 40px;text-align:center;color:#6b7398;font-size:12px}
+  footer a{color:#a5b4fc}
+  @media(max-width:760px){
+    .nav-links a:not(.btn){display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="../"><span class="logo">N</span>NO<span class="gradient">BITA</span></a>
+    <div class="nav-links">
+      <a href="../">Home</a>
+      <a href="../#shop">Storage Shop</a>
+      <a href="../panel/?to=register" class="btn btn-primary btn-sm">Create Account</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">🤖 20GB BOT STORAGE · PYTHON BOT HOSTING</div>
+    <h1>Run your Python bot<br><span class="gradient">24/7 on NOBITA.</span></h1>
+    <p>Get <b style="color:#6ee7b7">20GB storage</b> and run Python bots — Telegram bots, auto bots, scripts and workers — straight from your browser. Upload <code>bot.py</code>, install packages, press Start and watch live logs.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="../panel/?to=register">🎲 Create Free Account</a>
+      <a class="btn btn-ghost" href="../panel/?to=login">🚀 Login &amp; Deploy Bot</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>20GB</b><span>Bot Storage</span></div>
+      <div class="stat"><b>Python 3</b><span>Bot Runtime</span></div>
+      <div class="stat"><b>Live</b><span>Bot Logs</span></div>
+      <div class="stat"><b>1-Click</b><span>Start / Stop</span></div>
+    </div>
+
+    <div class="highlight">
+      <div class="tag">🤖 20GB PYTHON BOT PACK</div>
+      <div class="price">🪙 1500 coins</div>
+      <div class="sub">+20GB storage · one-time upgrade · keep forever</div>
+      <div class="row">
+        <a class="btn btn-primary" href="../panel/?to=register">Create account →</a>
+        <a class="btn btn-ghost" href="../panel/?to=login">Buy 20GB pack</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="sec-head"><h2>Everything a <span class="gradient">bot</span> needs</h2><p>Upload once, run forever — with full process control.</p></div>
+    <div class="cards">
+      <div class="card"><div class="ico">🐍</div><h3>Run Python bots</h3><p>Upload <code>bot.py</code> and press Start. Telegram bot, auto bot, scraper — anything Python.</p></div>
+      <div class="card"><div class="ico">📦</div><h3>pip install</h3><p>Install <code>telegram</code>, <code>pyrogram</code>, <code>requests</code> or any package from the dashboard.</p></div>
+      <div class="card"><div class="ico">💾</div><h3>20GB storage</h3><p>Room for bot files, sessions, databases, logs and media.</p></div>
+      <div class="card"><div class="ico">📜</div><h3>Live logs</h3><p>Watch your bot's stdout / stderr in real time and catch errors instantly.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>Full control</h3><p>Start, stop, restart or clear the process anytime from your phone.</p></div>
+      <div class="card"><div class="ico">🗑️</div><h3>Clear files</h3><p>One click deletes old files and frees your storage quota.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h2>Deploy in <span class="gradient">3 steps</span></h2></div>
+    <div class="cards">
+      <div class="card" style="text-align:center"><div class="ico">1️⃣</div><h3>Create account</h3><p>Sign up free — random username + 200MB storage instantly.</p></div>
+      <div class="card" style="text-align:center"><div class="ico">2️⃣</div><h3>Get 20GB</h3><p>Get a 1500-coin redeem code from the owner and buy the 20GB pack.</p></div>
+      <div class="card" style="text-align:center"><div class="ico">3️⃣</div><h3>Upload &amp; Start</h3><p>Upload <code>bot.py</code>, press Start, watch live logs. Done 🚀</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h2>Bot <span class="gradient">starter code</span></h2><p>Test your bot hosting with this simple bot — no packages needed.</p></div>
+    <div class="code">
+      <div class="label">bot.py — NOBITA 20GB bot test</div>
+      <pre>import time
+
+while True:
+    print("🤖 bot is alive", time.strftime("%H:%M:%S"))
+    time.sleep(5)</pre>
+    </div>
+    <div class="code blue" style="margin-top:14px">
+      <div class="label">Telegram bot example — first run: pip install python-telegram-bot</div>
+      <pre>from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("NOBITA bot online ✅")
+
+app = ApplicationBuilder().token("YOUR_BOT_TOKEN").build()
+app.add_handler(CommandHandler("start", start))
+print("bot started")
+app.run_polling()</pre>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h2>Bot hosting <span class="gradient">FAQ</span></h2></div>
+    <details open><summary>Can I run a Telegram bot?</summary><p>Yes. Upload your Python bot, run pip install for its packages, then press Start. The bot keeps running while the panel is up.</p></details>
+    <details><summary>How do I get 20GB storage?</summary><p>Create a free account, get a redeem code from the owner (1500 coins), redeem it in Dashboard → Coins, then buy the 20GB pack.</p></details>
+    <details><summary>Do I need to keep my phone on?</summary><p>No. The bot runs on the NOBITA server. You only open the dashboard to check logs or restart it.</p></details>
+    <details><summary>Which runtimes are supported?</summary><p>Python (.py), Node.js (.js / .mjs) and Shell (.sh). Python is recommended for bots.</p></details>
+  </section>
+
+  <div class="cta">
+    <h2 style="font-size:26px;letter-spacing:-.8px">Ready to run your <span class="gradient">Python bot</span>?</h2>
+    <p>200MB free diye account kholo, tarpor 20GB pack niye bot chalao.</p>
+    <a class="btn btn-primary" href="../panel/?to=register" style="padding:13px 26px;font-size:15px">🎲 Create free account →</a>
+  </div>
+
+  <footer>
+    © 2026 <b>NOBITA</b> — Premium Cloud Hosting · 200MB Free + 20GB Bot Pack<br>
+    <a href="../">Home</a> · <a href="../panel/">Live Panel</a> · <a href="https://t.me/HG_CHEAT_VIP">VIP Telegram</a>
+  </footer>
+</div>
+</body>
+</html>
