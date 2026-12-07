@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening NOBITA Panel…</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:grid;place-items:center;background:#05070f;color:#eef1ff;font-family:system-ui,sans-serif;text-align:center;padding:24px;
+    background-image:radial-gradient(700px 420px at 50% -10%,rgba(99,102,241,.28),transparent 60%)}
+  .logo{width:64px;height:64px;border-radius:18px;margin:0 auto 18px;display:grid;place-items:center;font-size:30px;font-weight:900;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);box-shadow:0 16px 50px rgba(99,102,241,.5)}
+  h1{font-size:22px;letter-spacing:-.4px;margin-bottom:8px}
+  p{color:#8b94bd;font-size:13.5px;line-height:1.7}
+  a{color:#a5b4fc}
+  .spin{width:18px;height:18px;border:2px solid rgba(165,180,252,.25);border-top-color:#a5b4fc;border-radius:50%;margin:18px auto 0;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+  <div>
+    <div class="logo">N</div>
+    <h1>Opening NOBITA Panel…</h1>
+    <p>Redirecting to the live hosting panel.<br>
+      If it doesn't open, <a id="fallback" href="https://barbara-alex-tutorials-dental.trycloudflare.com/">click here</a>.</p>
+    <div class="spin"></div>
+  </div>
+<script>
+(async function () {
+  const fallback = 'https://barbara-alex-tutorials-dental.trycloudflare.com/';
+  try {
+    const res = await fetch('../panel-url.json?t=' + Date.now(), { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.url) {
+      document.getElementById('fallback').href = data.url;
+      window.location.replace(data.url);
+      return;
+    }
+  } catch (e) {}
+  window.location.replace(fallback);
+})();
+</script>
+</body>
+</html>
