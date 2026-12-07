@@ -27,13 +27,22 @@
   </div>
 <script>
 (async function () {
-  const fallback = 'https://barbara-alex-tutorials-dental.trycloudflare.com/';
+  const fallbackBase = 'https://barbara-alex-tutorials-dental.trycloudflare.com';
+  const allowed = { 'register': 'register', 'login': 'login', 'home': 'home', '': '' };
+  let to = '';
+  try {
+    const q = new URLSearchParams(location.search).get('to') || '';
+    if (Object.prototype.hasOwnProperty.call(allowed, q)) to = allowed[q];
+  } catch (e) {}
+  const fallback = fallbackBase + '/' + to;
   try {
     const res = await fetch('../panel-url.json?t=' + Date.now(), { cache: 'no-store' });
     const data = await res.json();
     if (data && data.url) {
-      document.getElementById('fallback').href = data.url;
-      window.location.replace(data.url);
+      const base = data.url.replace(/\/$/, '');
+      const dest = base + '/' + to;
+      document.getElementById('fallback').href = dest;
+      window.location.replace(dest);
       return;
     }
   } catch (e) {}
